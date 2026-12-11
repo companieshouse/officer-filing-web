@@ -33,7 +33,7 @@
 
   <link href="{{assetPath}}/stylesheets/session-timeout.css" rel="stylesheet" />
   <!--[if !IE 8]><!-->
-  <link href="{{assetPath}}/stylesheets/govuk-frontend/v5.14.0/govuk-frontend-5.14.0.min.css" rel="stylesheet" />
+  <link href="{{assetPath}}/stylesheets/govuk-frontend/v6.0.0/govuk-frontend-6.0.0.min.css" rel="stylesheet" />
   <!--<![endif]-->
   <link rel="stylesheet" href="{{assetPath}}/stylesheets/accessible-autocomplete/autocomplete.min.css" />
   <link href="{{assetPath}}/stylesheets/extensions/languages-nav.css" rel="stylesheet"/>
@@ -41,7 +41,7 @@
   {# For Internet Explorer 8, you need to compile specific stylesheet #}
   {# see https://github.com/alphagov/govuk-frontend/blob/master/docs/installation/supporting-internet-explorer-8.md #}
   <!--[if IE 8]>
-  <link href="{{assetPath}}/stylesheets/govuk-frontend/v5.14.0/govuk-frontend-ie8-5.14.0.min.css" rel="stylesheet" />
+  <link href="{{assetPath}}/stylesheets/govuk-frontend/v6.0.0/govuk-frontend-ie8-6.0.0.min.css" rel="stylesheet" />
   <![endif]-->
   {% include "includes/styles.html" %}
 
@@ -58,7 +58,7 @@
   {% include "includes/cookie-consent-banner.html" %}
 {% endblock %}
 
-{% block header %}
+{% block govukHeader %}
 
 {% if CH01_ACTIVE === "true" %}
   {% set serviceName = i18n.appTitle %}
@@ -111,7 +111,7 @@
   {% set accessibilityStatementLink = accessibilityStatementUrl %}
 {% endif %}
 
-{% block footer %}
+{% block govukFooter %}
 {{ govukFooter({
   classes: "app-footer",
   meta: {
