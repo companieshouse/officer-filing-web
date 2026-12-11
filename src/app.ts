@@ -45,7 +45,6 @@ nunjucksEnv.addGlobal("AP01_ACTIVE", AP01_ACTIVE);
 nunjucksEnv.addGlobal("CH01_ACTIVE", CH01_ACTIVE);
 nunjucksEnv.addGlobal('publicRegisterInformation', "What information we'll show on the public online register");
 nunjucksEnv.addGlobal("govukFrontendVersion", getGOVUKFrontendVersion());
-nunjucksEnv.addGlobal("govukRebrand", true);
 nunjucksEnv.addGlobal('CONTACT_US_URL', process.env.CONTACT_US_URL);
 
 app.enable("trust proxy");

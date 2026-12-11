@@ -32,7 +32,7 @@ export const formatDateOfBirth = (dateOfBirth: DateOfBirth | undefined): string 
         return "";
     }
 
-    const parseDateOfBirth = new Date(parseInt(dateOfBirth.year), (parseInt(dateOfBirth.month) - 1));
+    const parseDateOfBirth = new Date(Number.parseInt(dateOfBirth.year), (Number.parseInt(dateOfBirth.month) - 1));
 
     return parseDateOfBirth.toLocaleString('default', { month: 'long' }) +
       ' ' + parseDateOfBirth.getFullYear();
@@ -49,7 +49,7 @@ export const formatAppointmentDate = (appointedOn: string | undefined): string =
         return "";
     }
 
-    const parseAppointedOn = new Date(parseInt(appointedOnSplit[0]), (parseInt(appointedOnSplit[1]) - 1), parseInt(appointedOnSplit[2]));
+    const parseAppointedOn = new Date(Number.parseInt(appointedOnSplit[0]), (Number.parseInt(appointedOnSplit[1]) - 1), Number.parseInt(appointedOnSplit[2]));
 
     return parseAppointedOn.getDate() + ' ' + parseAppointedOn.toLocaleString('default', { month: 'long' }) +
       ' ' + parseAppointedOn.getFullYear();
