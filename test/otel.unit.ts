@@ -28,7 +28,7 @@ describe("otel.ts", () => {
         jest.doMock("@opentelemetry/exporter-metrics-otlp-proto", () => ({ OTLPMetricExporter: OTLPMetricExporterMock }));
         jest.doMock("@opentelemetry/sdk-metrics", () => ({ PeriodicExportingMetricReader: PeriodicExportingMetricReaderMock }));
         jest.doMock("@opentelemetry/baggage-span-processor", () => ({ ALLOW_ALL_BAGGAGE_KEYS: "ALL", BaggageSpanProcessor: BaggageSpanProcessorMock }));
-        jest.doMock("@opentelemetry/sdk-trace-node", () => ({ BatchSpanProcessor: BatchSpanProcessorMock }));
+        jest.doMock("@opentelemetry/sdk-trace", () => ({ BatchSpanProcessor: BatchSpanProcessorMock }));
     });
 
     afterEach(() => {
@@ -61,5 +61,14 @@ describe("otel.ts", () => {
         require("../src/otel");
         expect(OTLPTraceExporterMock).toHaveBeenCalledWith({ url: "http://test-endpoint/v1/traces", headers: {} });
         expect(OTLPMetricExporterMock).toHaveBeenCalledWith({ url: "http://test-endpoint/v1/metrics", headers: {} });
+    });
+
+    it("should configure the trace exporter in a batch span processor", () => {
+        require("../src/otel");
+        expect(BatchSpanProcessorMock).toHaveBeenCalledWith({ exporter: OTLPTraceExporterMock.mock.instances[0] });
+        expect(NodeSDKMock).toHaveBeenCalledWith(expect.objectContaining({
+            spanProcessors: expect.arrayContaining([BatchSpanProcessorMock.mock.instances[0]]),
+            metricReaders: [PeriodicExportingMetricReaderMock.mock.instances[0]]
+        }));
     });
 });
