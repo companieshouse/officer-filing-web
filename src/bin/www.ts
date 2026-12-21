@@ -33,9 +33,9 @@ server.on("error", onError);
  */
 
 function normalizePort(val) {
-    const portNumber = parseInt(val, 10);
+    const portNumber = Number.parseInt(val, 10);
 
-    if (isNaN(portNumber)) {
+    if (Number.isNaN(portNumber)) {
     // named pipe
         return val;
     }

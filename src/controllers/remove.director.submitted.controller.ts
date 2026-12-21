@@ -25,10 +25,10 @@ export const get = async (req: Request, res: Response, next: NextFunction) => {
         const companyProfile: CompanyProfile = await getCompanyProfile(companyNumber);
         const officerFiling: OfficerFiling = await getOfficerFiling(session, transactionId, submissionId);
         if (officerFiling.referenceAppointmentId === undefined){
-            throw Error("Reference appointment ID is missing for submissionId: " + submissionId);
+            throw new Error("Reference appointment ID is missing for submissionId: " + submissionId);
         }
         if (officerFiling.resignedOn === undefined) {
-            throw Error("Resigned on date is missing for submissionId: " + submissionId);
+            throw new Error("Resigned on date is missing for submissionId: " + submissionId);
         }
 
         const companyOfficer: CompanyAppointment = await getCompanyAppointmentFullRecord(session, companyNumber, officerFiling.referenceAppointmentId);

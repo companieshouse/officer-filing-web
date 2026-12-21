@@ -47,7 +47,7 @@ export const get = async (req: Request, res: Response, next: NextFunction) => {
         if (directorList.length !== 0) {
             // Get current page number
             const page = req.query["page"];
-            const pageNumber = isNaN(Number(page)) ? 1 : Number(page);
+            const pageNumber = Number.isNaN(Number(page)) ? 1 : Number(page);
 
             // Get list of directors to show on current page
             const objectsPerPage = 5;

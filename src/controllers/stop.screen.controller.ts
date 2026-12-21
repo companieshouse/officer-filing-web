@@ -207,7 +207,7 @@ const setContent = async (req: Request, stopType: string) => {
         };
     }
     default: {
-        throw Error("Unrecognised stop screen type: " + stopType);
+        throw new Error("Unrecognised stop screen type: " + stopType);
     }
     }
 };

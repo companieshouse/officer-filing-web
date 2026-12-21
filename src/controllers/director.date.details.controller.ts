@@ -56,7 +56,7 @@ export const post = async (req: Request, res: Response, next: NextFunction) => {
 
         // Validate the date fields (JS)
         const dobValidationError = validateDateOfBirth(dobDay, dobMonth, dobYear, DobDateValidation);
-        const dateOfBirth = new Date(parseInt(dobYear), parseInt(dobMonth) - 1, parseInt(dobDay));
+        const dateOfBirth = new Date(Number.parseInt(dobYear), Number.parseInt(dobMonth) - 1, Number.parseInt(dobDay));
         const appointmentValidationError = validateDateOfAppointment(appointmentDay, appointmentMonth, appointmentYear, AppointmentDateValidation, dateOfBirth, companyProfile);
 
         const dateValidationErrors: ValidationError[] = [];
