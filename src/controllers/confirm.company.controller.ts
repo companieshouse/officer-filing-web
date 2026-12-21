@@ -20,7 +20,7 @@ export const redirectToUrl = (url: string, res: Response) => {
     if (isValidUrl(url)) {
         return res.redirect(url);
     } else {
-        throw Error("URL to redirect to (" + url + ") was not valid");
+        throw new Error("URL to redirect to (" + url + ") was not valid");
     }
 };
 
