@@ -4,7 +4,7 @@
   "description": "Web front end for Directors Filing service",
   "main": "app.ts",
   "engines": {
-    "node": ">=26.0.0",
+    "node": ">=24.22.1",
     "npm": ">=10"
   },
   "scripts": {
